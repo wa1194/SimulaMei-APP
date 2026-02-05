@@ -9,7 +9,7 @@
 
 ## 📉 O Problema: Por que o SimulaMEI existe?
 
-No Brasil, o sonho de empreender muitas vezes vira pesadelo. Estatísticas apontam que **uma grande parte das microempresas fecha as portas nos primeiros anos de vida**. 
+No Brasil, o sonho de empreender muitas vezes vira pesadelo. Estatísticas apontam que **Cerca de 60% das pequenas empresas no Brasil fecham as portas antes de completar 5 anos de atividade, segundo dados do IBGE**. 
 
 A principal causa não é a falta de vontade de trabalhar, mas sim a **falta de gestão financeira básica**. O erro mais comum é a "Confusão Patrimonial": quando o empreendedor mistura o dinheiro do caixa da empresa com o dinheiro de casa.
 

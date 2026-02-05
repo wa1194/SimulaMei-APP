@@ -1,0 +1,83 @@
+/* style.css */
+:root { --azul: #22428C; --verde: #009640; --fundo: #f8fafc; --vermelho: #ef4444; }
+body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--fundo); color: #334155; padding-bottom: 80px; }
+
+/* HEADER */
+.app-header { background: var(--azul); color: white; padding: 20px; border-radius: 0 0 20px 20px; box-shadow: 0 4px 15px rgba(34, 66, 140, 0.2); }
+.header-top { display: flex; justify-content: space-between; align-items: center; }
+.saldo-box { margin-top: 15px; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; }
+.saldo-valor { font-size: 1.8rem; font-weight: bold; margin: 5px 0; }
+
+/* CARDS E CONTEÚDO */
+.container { padding: 20px; }
+.card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); margin-bottom: 15px; border: 1px solid #e2e8f0; }
+
+/* BOTÕES */
+.btn { display: block; width: 100%; padding: 12px; background: var(--azul); color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 1rem; margin-top: 10px; cursor: pointer; }
+.btn:active { transform: scale(0.98); }
+.btn-green { background: var(--verde); }
+.btn-red { background: var(--vermelho); }
+.btn-outline { background: transparent; border: 2px solid #cbd5e1; color: #64748b; }
+
+/* INPUTS */
+input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 5px 0 15px; box-sizing: border-box; font-size: 1rem; }
+
+/* NAVEGAÇÃO (Abas) */
+.nav-bottom { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
+.nav-item { border: none; background: none; color: #94a3b8; font-size: 0.75rem; font-weight: bold; text-align: center; }
+.nav-item.active { color: var(--azul); }
+.nav-icon { display: block; font-size: 1.4rem; margin-bottom: 2px; }
+
+/* UTILITÁRIOS */
+.screen { display: none; animation: fadeIn 0.3s; }
+.screen.active { display: block; }
+.alerta { padding: 10px; background: #fee2e2; color: #991b1b; border-radius: 8px; font-size: 0.9rem; margin-top: 10px; display: none; border-left: 4px solid #ef4444; }
+.sucesso { padding: 10px; background: #dcfce7; color: #166534; border-radius: 8px; font-size: 0.9rem; margin-top: 10px; border-left: 4px solid var(--verde); }
+@keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* --- REGRAS DOS SLIDES (Para a Trilha funcionar) --- */
+.slide {
+    display: none; /* Esconde todos os slides por padrão */
+}
+
+.slide.active {
+    display: block; /* Mostra só o slide que tem a classe 'active' */
+    animation: fadeIn 0.5s; /* Efeito suave de aparecer */
+}
+
+/* Visual das Opções de Resposta */
+.quiz-opt {
+    background: #f1f5f9;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+}
+.quiz-opt:active { transform: scale(0.98); }
+.quiz-opt.correct { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+.quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+.quiz-opt.correct {
+    background: #dcfce7 !important;
+    border-color: #22c55e !important;
+    color: #14532d !important;
+}
+.quiz-opt.wrong {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}
+
+/* Efeito visual para as respostas */
+.quiz-opt.correct {
+    background: #dcfce7 !important;
+    border-color: #22c55e !important;
+    color: #14532d !important;
+    pointer-events: none; /* Impede clicar duas vezes */
+}
+
+.quiz-opt.wrong {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}

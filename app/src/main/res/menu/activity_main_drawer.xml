@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="Trilha de Aprendizado" />
+        <item
+            android:id="@+id/nav_gallery"
+            android:icon="@android:drawable/ic_menu_my_calendar"
+            android:title="Painel de Controle" />
+        <item
+            android:id="@+id/nav_slideshow"
+            android:icon="@android:drawable/ic_menu_save"
+            android:title="Calculadoras" />
+    </group>
+
+    <item android:title="Suporte">
+        <menu>
+            <item
+                android:id="@+id/nav_contato"
+                android:icon="@android:drawable/ic_dialog_email"
+                android:title="Fale Conosco" />
+        </menu>
+    </item>
+</menu>

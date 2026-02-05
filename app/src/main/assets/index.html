@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SimulaMei App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-modal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:var(--azul); z-index:2000; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white;">
+    <h1 style="font-size: 3rem; margin-bottom: 10px;">🚀</h1>
+    <h2>Bem-vindo ao SimulaMei</h2>
+    <p style="opacity: 0.8; margin-bottom: 30px;">Sua jornada para o sucesso começa aqui.</p>
+
+    <input type="text" id="input_nome" placeholder="Como quer ser chamado?" style="width:80%; padding:15px; border:none; border-radius:10px; text-align:center; font-size:1.1rem; color:#333;">
+
+    <button class="btn" style="width:80%; margin-top:20px; background:#4ade80; color:#064e3b; font-weight:bold; padding: 15px;" onclick="salvarLogin()">COMEÇAR JORNADA ▶</button>
+</div>
+
+<div id="status-aprendizado" style="padding: 10px 20px; background: white; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1001;">
+    <span style="color: var(--azul); font-weight: bold;">SimulaMei Acadêmico</span>
+    <span id="contador-vidas" style="font-size: 1.2rem;">❤️❤️❤️</span>
+</div>
+
+<div class="app-header">
+    <div class="header-top">
+        <h3 id="nome_usuario">Olá, Gestor!</h3>
+        <span style="opacity:0.8">Painel de Controle</span>
+    </div>
+    <div class="saldo-box">
+        <p style="margin:0; font-size:0.8rem">Saldo em Caixa</p>
+        <div id="display_saldo" class="saldo-valor">R$ 0,00</div>
+
+        <div style="background:rgba(0,0,0,0.2); height:6px; border-radius:3px; margin-top:5px; position:relative;">
+            <div id="progresso_meta" style="background:#4ade80; height:100%; width:0%; border-radius:3px; transition:1s;"></div>
+        </div>
+        <p id="texto_meta" style="margin:5px 0 0; font-size:0.7rem; text-align:right">Defina uma meta</p>
+    </div>
+</div>
+
+<div class="container" style="padding-bottom: 80px;">
+
+    <div id="tela-gestao" class="screen">
+        <div id="aviso_robo" class="alerta" style="display:none; margin-bottom:15px"></div>
+
+        <div class="card">
+            <h4 style="margin-top:0; color:var(--azul)">📝 Fechamento do Dia</h4>
+            <label>Vendi hoje (R$)</label>
+            <input type="number" id="entrada_hoje" placeholder="0.00">
+
+            <label>Gastei hoje (R$)</label>
+            <input type="number" id="saida_hoje" placeholder="Material, almoço...">
+
+            <button class="btn btn-green" onclick="registrarCaixa()">Salvar Dia</button>
+        </div>
+
+        <div class="card">
+            <h4 style="margin-top:0; color:var(--azul)">🎯 Minha Meta</h4>
+            <p style="font-size:0.9rem">Quanto você quer ter no caixa?</p>
+            <input type="number" id="meta_caixa" placeholder="Ex: 5000.00">
+            <button class="btn btn-outline" onclick="salvarMeta()">Definir Meta</button>
+        </div>
+    </div>
+
+    <div id="tela-curso" class="screen active">
+
+        <div class="slide active" id="slide0">
+            <div class="card" style="text-align:center; padding:40px 20px;">
+                <h1 style="font-size:3rem; margin:0">🎓</h1>
+                <h2 style="color:var(--azul)">Trilha de Sucesso</h2>
+                <p>Domine as finanças do seu MEI em 5 etapas rápidas.</p>
+                <button class="btn" onclick="proximoSlide(1)">Começar Agora 🚀</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide1">
+            <div class="card">
+                <h4>1. O Mito do "Dinheiro é Meu"</h4>
+                <p>Imagine que sua empresa é uma "pessoa" separada de você. O dinheiro que entra no caixa pertence a ela, para pagar contas e crescer.</p>
+                <hr>
+                <p><strong>Situação:</strong> Sua loja faturou R$ 5.000 este mês. Seu Pró-Labore (salário definido) é de R$ 2.000. O boleto do aluguel da loja vence amanhã. Quanto você pode levar para sua casa?</p>
+
+                <div class="quiz-opt" onclick="respostaErrada(this, 'Se você levar tudo, como a empresa vai pagar o aluguel amanhã? Você vai falir sua fonte de renda.', 2)">R$ 5.000 (O lucro é todo meu!)</div>
+                <div class="quiz-opt" onclick="respostaCerta(this, 2)">Apenas os R$ 2.000 (Meu salário)</div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide2">
+            <div class="card">
+                <h4>2. O Perigo da "Mistura"</h4>
+                <p>A "Confusão Patrimonial" (misturar carteira com caixa) é a principal causa de morte dos MEIs no Brasil.</p>
+                <hr>
+                <p><strong>Situação:</strong> Domingo à noite, você está em casa e bateu aquela vontade de pedir uma pizza. Sua conta pessoal está zerada, mas você tem o cartão da empresa no bolso. O que fazer?</p>
+
+                <div class="quiz-opt" onclick="respostaErrada(this, 'Esse *pequeno empréstimo* vira hábito. No final do mês, o caixa não bate e você não sabe se a empresa deu lucro ou prejuízo., 3)">Pago com o da empresa, depois devolvo.</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 3)">Não compro. (Empresa não paga lazer pessoal)</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <div class="card">
+            <h4>3. Ilusão de Ótica</h4>
+            <p>Muitos empreendedores quebram vendendo muito, porque confundem Faturamento (entrada) com Lucro (sobra).</p>
+            <hr>
+            <p><strong>Situação:</strong> Você vendeu um bolo de casamento por R$ 200,00. Porém, gastou R$ 80,00 em ingredientes, R$ 20,00 de gás e R$ 50,00 de ajudante. Qual foi o dinheiro que a empresa realmente ganhou?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'R$ 200 é o Faturamento Bruto. O dinheiro real (Lucro) é o que sobra depois de pagar todas as despesas do bolo.', 4)">Ganhou R$ 200,00</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 4)">Lucrou R$ 50,00</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide4">
+        <div class="card">
+            <h4>4. A Organização Básica</h4>
+            <p>Para o banco e para a Receita Federal, você e sua empresa são entidades diferentes.</p>
+            <hr>
+            <p><strong>Situação:</strong> Um cliente novo vai fazer um PIX de R$ 500,00 por um serviço. Ele pede a chave. Para manter sua gestão organizada, qual chave você deve enviar?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Ao usar o CPF, o dinheiro cai na sua conta pessoal. Isso bagunça sua contabilidade e dificulta conseguir crédito para a empresa no futuro.', 5)">Minha chave de CPF (Conta Pessoal)</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 5)">A chave CNPJ (Conta da Empresa)</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide5">
+        <div class="card">
+            <h4>5. O Colchão de Segurança</h4>
+            <p>Imprevistos acontecem. Uma máquina quebra, um cliente atrasa o pagamento ou uma pandemia começa.</p>
+            <hr>
+            <p><strong>Situação:</strong> Esse mês foi ótimo e, depois de pagar tudo (inclusive seu salário), sobraram R$ 1.000 livres no caixa. O que é mais inteligente fazer?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Se você gastar a sobra agora, quando a máquina de trabalho quebrar semana que vem, você terá que fazer dívida no banco com juros altos.', 6)">Gastar em um churrasco para comemorar</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 6)">Guardar como Reserva de Emergência</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide6">
+        <div class="card">
+            <h4 style="color:var(--verde)">Módulo 2: Custos</h4>
+            <p>Para gerir bem, use o <strong>"Teste da Porta Fechada"</strong>: Se eu fechar a loja e viajar, essa conta chega?</p>
+            <hr>
+            <p><strong>Situação:</strong> Você decidiu tirar férias em janeiro e a loja ficou fechada o mês inteiro. Nenhuma venda foi feita. Qual boleto vai chegar debaixo da porta mesmo assim?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'O Aluguel é um Custo Fixo. O dono do imóvel cobra pelo tempo, não pelo quanto você vendeu.', 7)">O boleto do Aluguel</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 7)">A reposição de Estoque</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide7">
+        <div class="card">
+            <h4>2. Entendendo Custo Variável</h4>
+            <p>Custos Variáveis são a "sombra" da venda. Eles só aparecem quando você trabalha.</p>
+            <hr>
+            <p><strong>Situação:</strong> Você recebeu uma encomenda gigante de 500 marmitas para um evento. O que vai aumentar drasticamente nas suas contas esse mês?</p>
+
+            <div class="quiz-opt" onclick="respostaCerta(this, 8)">Gasto com Arroz, Feijão e Embalagens</div>
+            <div class="quiz-opt" onclick="respostaErrada(this, 'O valor do aluguel já está contratado e não muda se você cozinhar 10 ou 1000 marmitas. Ele é fixo.', 8)">O valor do Aluguel e Internet</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide8">
+        <div class="card">
+            <h4>3. As Taxas "Escondidas"</h4>
+            <p>Muitos esquecem das taxas percentuais (%). Elas são traiçoeiras porque comem uma fatia de cada venda.</p>
+            <hr>
+            <p><strong>Situação:</strong> Você vende perfumes. O iFood cobra 12% sobre cada venda e a maquininha cobra 3%. Se você não vender nenhum perfume hoje, você paga essas taxas?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Se a taxa é uma porcentagem da venda, e a venda foi ZERO, a taxa também é ZERO. Por isso, elas são Custos Variáveis.', 9)">Sim, paga igual. (É Custo Fixo)</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 9)">Não paga nada. (É Custo Variável)</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide9">
+        <div class="card">
+            <h4>4. O DAS do MEI</h4>
+            <p>O imposto do MEI (DAS) é diferente das grandes empresas. Ele não depende do faturamento.</p>
+            <hr>
+            <p><strong>Situação:</strong> Janeiro foi fraco e você vendeu apenas R$ 100,00. O boleto do DAS (INSS + Impostos) virá mais barato por causa disso?</p>
+
+            <div class="quiz-opt" onclick="respostaCerta(this, 10)">Não. O valor é Fixo todo mês.</div>
+            <div class="quiz-opt" onclick="respostaErrada(this, 'O MEI paga um valor fixo mensal (cerca de R$ 70-80) para ter seus direitos garantidos, independente se faturou milhões ou zero.', 10)">Sim, virá proporcional às vendas.</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide10">
+        <div class="card">
+            <h4>5. Aprofundando o Conceito</h4>
+            <p>Às vezes, um mesmo item pode enganar. Vamos ver se você pegou o jeito.</p>
+            <hr>
+            <p><strong>Situação:</strong> Você tem uma pizzaria. A conta de Gás de Cozinha veio 3x mais cara esse mês porque você assou muito mais pizzas que o normal. Nesse caso, o Gás é:</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Pense bem: você só gastou gás porque produziu pizzas para vender. Se a pizzaria estivesse fechada, o gás não seria gasto. Logo, variou com a produção.', 11)">Custo Fixo (Gasto todo mês)</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 11)">Custo Variável (Dependeu da produção)</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide11">
+        <div class="card">
+            <h4 style="color:var(--verde)">Módulo 3: O Preço Certo</h4>
+            <p>O erro clássico: "Vou cobrar o mesmo que o concorrente". Cuidado! O aluguel dele pode ser mais barato ou ele pode estar falindo.</p>
+            <hr>
+            <p><strong>Cenário:</strong> Seu vizinho vende marmita a R$ 15,00. Você fez as contas e seu custo total para produzir a mesma marmita é R$ 14,00. Para não perder clientes, você decide vender a R$ 14,50. Isso vai dar certo?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Com apenas R$ 0,50 de margem, você precisaria vender milhares de marmitas só para pagar a luz. Você está pagando para trabalhar.', 12)">Sim, ganho no volume!</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 12)">Não! Preciso calcular meu preço real.</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide12">
+        <div class="card">
+            <h4>2. A Fórmula Mágica</h4>
+            <p>Preço não é chute. Existe uma fórmula: <strong>Preço = Custos Variáveis + Custos Fixos + Lucro</strong>.</p>
+            <hr>
+            <p><strong>Cenário:</strong> Você calculou o material (R$ 10) e definiu seu lucro (R$ 5), chegando ao preço de R$ 15. Mas esqueceu de incluir uma fatia para pagar o aluguel e a internet (Custos Fixos). O que vai acontecer?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Se o preço não cobre os Custos Fixos, no final do mês você terá vendido tudo, mas não terá dinheiro para pagar o aluguel da loja.', 13)">O lucro vai ser menor, mas ok.</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 13)">Faltará dinheiro para as contas fixas.</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide13">
+        <div class="card">
+            <h4>3. Margem de Contribuição</h4>
+            <p>É o dinheiro que sobra de cada venda para "ajudar" a pagar as contas da casa (aluguel, luz).</p>
+            <hr>
+            <p><strong>Cenário:</strong> Você vende uma camisa por R$ 100,00. Ela custou R$ 60,00 (tecido + costura). Os R$ 40,00 que sobraram são seu Lucro Líquido para gastar?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Cuidado! Desses R$ 40,00 você ainda precisa tirar o dinheiro do aluguel, da internet e o seu salário. Só depois disso vem o lucro.', 14)">Sim, R$ 40,00 é lucro livre!</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 14)">Não, eles servem para pagar Custos Fixos.</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide14">
+        <div class="card">
+            <h4>4. Onde entra meu salário?</h4>
+            <p>Muitos acham que o salário do dono sai do lucro final. Errado! Ele é um custo da empresa.</p>
+            <hr>
+            <p><strong>Cenário:</strong> Ao calcular o preço do seu serviço de formatação de PC, você deve incluir sua hora de trabalho (seu salário) no custo, ou esperar para ver se sobra lucro?</p>
+
+            <div class="quiz-opt" onclick="respostaCerta(this, 15)">Incluo meu salário no custo do serviço.</div>
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Se você depender da sobra (lucro) para receber, nos meses ruins você passará fome. Seu salário deve ser garantido no preço.', 15)">Espero sobrar lucro para me pagar.</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide15">
+        <div class="card">
+            <h4>5. A Armadilha da Promoção</h4>
+            <p>Vender com prejuízo para atrair cliente é perigoso. Se a margem for negativa, vender mais acelera a falência.</p>
+            <hr>
+            <p><strong>Cenário:</strong> Você descobriu que tem um prejuízo de R$ 2,00 em cada lanche vendido. Para tentar virar o jogo, você faz uma mega promoção para vender o triplo de lanches. Qual o resultado?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Matemática simples: 3 vezes mais vendas com prejuízo significa 3 vezes mais dívidas. Você vai quebrar muito mais rápido.', 16)">Vou recuperar o dinheiro pelo volume.</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 16)">Vou quebrar a empresa 3x mais rápido.</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide16">
+        <div class="card">
+            <h4 style="color:var(--verde)">Módulo 4: Visão de Futuro</h4>
+            <p>Diferença vital: <strong>Despesa</strong> (dinheiro vai e não volta) vs <strong>Investimento</strong> (dinheiro volta multiplicado).</p>
+            <hr>
+            <p><strong>Cenário:</strong> Você tem R$ 3.000 no caixa. O balcão da loja está feio (descascado) e o forno é pequeno (atrasa as pizzas). Onde colocar o dinheiro para crescer?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'O balcão bonito melhora a estética (Despesa), mas o forno maior (Investimento) permite vender mais pizzas por hora, trazendo dinheiro novo.', 17)">Trocar o balcão (Estética)</div>
+            <div class="quiz-opt" onclick="respostaCerta(this, 17)">Comprar forno maior (Produtividade)</div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide17">
+        <div class="card">
+            <h4>2. O Teste do "Sofá"</h4>
+            <p>Se o seu negócio dá menos dinheiro do que deixar a grana parada no banco, é melhor ficar no sofá.</p>
+            <hr>
+            <p><strong>Cenário:</strong> A Poupança/CDB paga 10% ao ano sem você fazer nada. Você fez as contas e sua loja, com todo seu suor e trabalho, vai render apenas 8% ao ano. Vale a pena abrir?</p>
+
+            <div class="quiz-opt" onclick="respostaErrada(this, 'Isso se chama *Destruição de Valor*. Você vai trabalhar muito para ganhar menos do que ganharia dormindo com o dinheiro no banco.', 18)">Sim, é meu sonho, não ligo pra números.</div>
+        <div class="quiz-opt" onclick="respostaCerta(this, 18)">Não, financeiramente não compensa.</div>
+    </div>
+</div>
+
+<div class="slide" id="slide18">
+    <div class="card">
+        <h4>3. VPL (Valor Presente Líquido)</h4>
+        <p>É a calculadora da verdade. Se o resultado for <strong>Negativo</strong>, o projeto vai te dar prejuízo, mesmo que pareça bom.</p>
+        <hr>
+        <p><strong>Cenário:</strong> Um vendedor te ofereceu uma máquina de sorvete. Você jogou os dados na calculadora de VPL do SimulaMei e o resultado foi <strong>- R$ 500,00</strong>. O que você faz?</p>
+
+        <div class="quiz-opt" onclick="respostaCerta(this, 19)">Recuso a compra (Vai dar prejuízo).</div>
+        <div class="quiz-opt" onclick="respostaErrada(this, 'Na engenharia financeira, VPL Negativo é sinal vermelho. Significa que o dinheiro que vai entrar não paga o investimento feito.', 19)">Compro, o vendedor disse que é boa.</div>
+    </div>
+</div>
+
+<div class="slide" id="slide19">
+    <div class="card">
+        <h4>4. TIR (Taxa Interna de Retorno)</h4>
+        <p>É a "Taxa de Juros" do seu negócio. Ela deve ser sempre maior que a do banco.</p>
+        <hr>
+        <p><strong>Cenário:</strong> O banco te paga 11% ao ano. A calculadora do SimulaMei mostrou que a <strong>TIR</strong> do seu projeto de expansão é de <strong>15%</strong>. Isso é bom?</p>
+
+        <div class="quiz-opt" onclick="respostaCerta(this, 20)">Sim! Rende mais que o banco.</div>
+        <div class="quiz-opt" onclick="respostaErrada(this, 'É um ótimo sinal! Se sua empresa rende 15% e o banco só 11%, você está criando riqueza ao investir no seu negócio.', 20)">Não, devia ser menor.</div>
+    </div>
+</div>
+
+<div class="slide" id="slide20">
+    <div class="card">
+        <h4>5. Payback (Tempo de Retorno)</h4>
+        <p>Em quanto tempo o dinheiro volta para o seu bolso?</p>
+        <hr>
+        <p><strong>Cenário:</strong> Você investiu R$ 2.000 em uma máquina de café. Ela te dá um lucro livre de R$ 500 por mês. Em quantos meses a máquina "se paga"?</p>
+
+        <div class="quiz-opt" onclick="respostaErrada(this, 'Conta simples: R$ 2.000 dividido por R$ 500 = 4. Em 2 meses você só teria recuperado metade do valor.', 21)">2 meses</div>
+        <div class="quiz-opt" onclick="respostaCerta(this, 21)">4 meses (Payback)</div>
+    </div>
+</div>
+
+<div class="slide" id="slide21">
+    <div class="card" style="border: 2px solid var(--azul)">
+        <h3 style="color:var(--azul)">🔥 Prova Final 1/4</h3>
+        <p><strong>Situação Crítica:</strong> Domingo, 22h. Acabou o gás de cozinha da sua casa. Você não tem dinheiro pessoal, mas tem R$ 100 no caixa da loja.</p>
+
+        <div class="quiz-opt" onclick="respostaErrada(this, 'Reprovado! A Regra de Ouro foi quebrada. O dinheiro da empresa é sagrado. Peça emprestado a um amigo, mas não mexa no caixa.', 22)">Pego o dinheiro da loja (Emergência!)</div>
+        <div class="quiz-opt" onclick="respostaCerta(this, 22)">Não mexo no caixa. (Princípio da Entidade)</div>
+    </div>
+</div>
+
+<div class="slide" id="slide22">
+    <div class="card" style="border: 2px solid var(--azul)">
+        <h3 style="color:var(--azul)">🔥 Prova Final 2/4</h3>
+        <p><strong>Crise:</strong> O preço da farinha dobrou. Se você mantiver o preço do pão, seu lucro vai a zero, mas os clientes não vão reclamar.</p>
+
+        <div class="quiz-opt" onclick="respostaErrada(this, 'Empresa sem lucro morre. Se o custo subiu, o preço TEM que subir, ou você deve cortar outros custos. Trabalhar de graça não é opção.', 23)">Mantenho o preço para agradar clientes.</div>
+        <div class="quiz-opt" onclick="respostaCerta(this, 23)">Recalculo e ajusto o preço.</div>
+    </div>
+</div>
+
+<div class="slide" id="slide23">
+    <div class="card" style="border: 2px solid var(--azul)">
+        <h3 style="color:var(--azul)">🔥 Prova Final 3/4</h3>
+        <p><strong>Oportunidade:</strong> Um concorrente está vendendo uma máquina usada. O VPL deu Negativo, mas ele diz que "dá para ganhar dinheiro".</p>
+
+        <div class="quiz-opt" onclick="respostaCerta(this, 24)">Recuso. A matemática não mente.</div>
+        <div class="quiz-opt" onclick="respostaErrada(this, 'VPL Negativo é fato: vai dar prejuízo. Não caia na lábia de vendedor, confie nos seus dados.', 24)">Compro confiando nele.</div>
+    </div>
+</div>
+
+<div class="slide" id="slide24">
+    <div class="card" style="border: 2px solid var(--azul)">
+        <h3 style="color:var(--azul)">🔥 Prova Final 4/4</h3>
+        <p><strong>Resultado:</strong> Você faturou R$ 50.000 este ano! Mas gastou R$ 49.500 em custos. Sua empresa vai bem?</p>
+
+        <div class="quiz-opt" onclick="respostaErrada(this, 'Faturamento é vaidade! Sobrou apenas R$ 500 em um ano inteiro. Sua margem é perigosamente baixa. Sua empresa está na UTI.', 25)">Sim! Faturei muito alto!</div>
+        <div class="quiz-opt" onclick="respostaCerta(this, 25)">Não. Margem de lucro perigosa.</div>
+    </div>
+</div>
+
+        <div class="slide" id="slide25">
+            <div class="card" style="text-align:center; padding:40px 20px;">
+                <h1 style="font-size:4rem; margin:0">🏆</h1>
+                <h2 style="color:var(--verde)">PARABÉNS!</h2>
+                <p>Você é um Gestor certificado pelo SimulaMei!</p>
+                <p>Você liberou todas as ferramentas.</p>
+                <button class="btn btn-green" onclick="showTab('tela-calc')">Ir para Calculadoras</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="tela-calc" class="screen">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+                <h4 style="margin:0; color:var(--azul)">⚖️ 1. Ponto de Equilíbrio</h4>
+                <button class="help-btn" onclick="toggleHelp('ajuda-pe')">?</button>
+            </div>
+            <div id="ajuda-pe" class="help-box" style="display:none; background:#fffbeb; color:#92400e; padding:10px; margin:10px 0; border-radius:8px; font-size:0.85rem; border:1px solid #fcd34d;">
+                Quanto vender para empatar.
+            </div>
+            <input type="number" id="pe_fixo" placeholder="Custos Fixos (R$)">
+            <input type="number" id="pe_preco" placeholder="Preço Venda">
+            <input type="number" id="pe_var" placeholder="Custo Var.">
+            <button class="btn" onclick="calcPE()">Calcular</button>
+            <div id="res_pe" class="sucesso" style="display:none; margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+                <h4 style="margin:0; color:var(--azul)">💰 2. Investimento (VPL)</h4>
+                <button class="help-btn" onclick="toggleHelp('ajuda-vpl')">?</button>
+            </div>
+            <div id="ajuda-vpl" class="help-box" style="display:none; background:#fffbeb; color:#92400e; padding:10px; margin:10px 0; border-radius:8px; font-size:0.85rem; border:1px solid #fcd34d;">
+                <strong>VPL:</strong> Lucro real.<br>
+                <strong>TIR:</strong> Taxa de retorno.
+            </div>
+            <input type="number" id="vpl_inv" placeholder="Investimento (R$)">
+            <input type="number" id="vpl_taxa" placeholder="Taxa Mínima (%)">
+            <input type="number" id="fluxo1" placeholder="Lucro Ano 1">
+            <input type="number" id="fluxo2" placeholder="Lucro Ano 2">
+            <button class="btn" onclick="calcVPL()">Calcular</button>
+            <div id="res_vpl" class="sucesso" style="display:none; margin-top:10px"></div>
+        </div>
+    </div>
+
+    <div id="tela-celebracao" class="screen" style="text-align:center; padding-top: 50px;">
+        <div class="card">
+            <h1 style="font-size:4rem; margin:0">🎉</h1>
+            <h2 style="color:var(--verde)">Módulo Concluído!</h2>
+            <div style="background:#f1f5f9; padding:20px; border-radius:10px; margin:20px 0;">
+                <p style="margin:5px 0; color:#64748b">Aproveitamento:</p>
+                <h3 id="pct-aproveitamento" style="font-size:3rem; color:var(--azul); margin:0; font-weight:800">100%</h3>
+            </div>
+            <p>Continue assim!</p>
+            <button class="btn btn-green" id="btn-continuar-modulo">Continuar ➡️</button>
+        </div>
+    </div>
+
+    <div id="tela-gameover" class="screen" style="text-align:center; padding-top: 50px;">
+        <div class="card" style="border-top: 6px solid var(--vermelho);">
+            <h1 style="font-size:4rem; margin:0">💔</h1>
+            <h2 style="color:var(--vermelho)">Vidas Esgotadas</h2>
+            <p style="font-size:1.1rem; font-weight:bold; margin-top:20px;">"Esses ensinamentos podem mudar sua realidade."</p>
+            <p style="color:#64748b; margin-bottom:30px;">O erro faz parte do aprendizado.</p>
+            <button class="btn" onclick="location.reload()">Tentar Novamente ↺</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="nav-bottom">
+    <button class="nav-item" onclick="showTab('tela-gestao')">
+        <span class="nav-icon">📊</span> Gestão
+    </button>
+    <button class="nav-item active" onclick="showTab('tela-curso')">
+        <span class="nav-icon">🎓</span> Curso
+    </button>
+    <button class="nav-item" onclick="showTab('tela-calc')">
+        <span class="nav-icon">🧮</span> Calc
+    </button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
